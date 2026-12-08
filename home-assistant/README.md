@@ -19,7 +19,7 @@ Configuração do Home Assistant usada pelo Gêmeo Digital. Os IDs do Slack, o w
 
 **Alertas (Slack, via `notify.<seu_slack>`):**
 - ar ligado com janela aberta (salão, 10 min)
-- ar ligado sem ninguém embaixo, por zona da evaporadora (20 min)
+- ar ligado sem ninguém embaixo, por zona da evaporadora (1 h)
 - ar ligado fora do horário
 - CO₂ acima de 1000 ppm (15 min)
 - filtro do Daikin para limpar (toda segunda)

@@ -404,13 +404,13 @@
   mode: single
 - id: alerta_ar_sem_ocupacao
   alias: 'Alerta: ar ligado sem ninguém embaixo (por zona)'
-  description: 'Para cada evaporadora do salão: avisa se ela fica 20 min ligada sem
+  description: 'Para cada evaporadora do salão: avisa se ela fica 1 h ligada sem
     nenhum PC em execução nas mesas embaixo dela.'
   triggers:
   - trigger: template
     id: '1_04'
     for:
-      minutes: 20
+      hours: 1
     value_template: '{{ (states(''climate.daikin_1_04'') not in [''off'', ''unavailable'',
       ''unknown'']) and ([''binary_sensor.presenca_pc_11'', ''binary_sensor.presenca_pc_12'',
       ''binary_sensor.presenca_pc_13'', ''binary_sensor.presenca_pc_14'', ''binary_sensor.presenca_pc_21'',
@@ -419,7 +419,7 @@
   - trigger: template
     id: '1_06'
     for:
-      minutes: 20
+      hours: 1
     value_template: '{{ (states(''climate.daikin_1_06'') not in [''off'', ''unavailable'',
       ''unknown'']) and ([''binary_sensor.presenca_pc_15'', ''binary_sensor.presenca_pc_16'',
       ''binary_sensor.presenca_pc_17'', ''binary_sensor.presenca_pc_25'', ''binary_sensor.presenca_pc_26'',
@@ -428,7 +428,7 @@
   - trigger: template
     id: '1_03'
     for:
-      minutes: 20
+      hours: 1
     value_template: '{{ (states(''climate.daikin_1_03'') not in [''off'', ''unavailable'',
       ''unknown'']) and ([''binary_sensor.presenca_pc_31'', ''binary_sensor.presenca_pc_32'',
       ''binary_sensor.presenca_pc_33'', ''binary_sensor.presenca_pc_34'', ''binary_sensor.presenca_pc_41'',
@@ -437,7 +437,7 @@
   - trigger: template
     id: '1_05'
     for:
-      minutes: 20
+      hours: 1
     value_template: '{{ (states(''climate.daikin_1_05'') not in [''off'', ''unavailable'',
       ''unknown'']) and ([''binary_sensor.presenca_pc_35'', ''binary_sensor.presenca_pc_36'',
       ''binary_sensor.presenca_pc_37'', ''binary_sensor.presenca_pc_45'', ''binary_sensor.presenca_pc_46'',
@@ -446,7 +446,7 @@
   - trigger: template
     id: '1_02'
     for:
-      minutes: 20
+      hours: 1
     value_template: '{{ (states(''climate.daikin_1_02'') not in [''off'', ''unavailable'',
       ''unknown'']) and ([''binary_sensor.presenca_pc_51'', ''binary_sensor.presenca_pc_52'',
       ''binary_sensor.presenca_pc_53'', ''binary_sensor.presenca_pc_54'', ''binary_sensor.presenca_pc_61'',
@@ -468,7 +468,7 @@
       message: '⚠️ *Ar ligado sem ninguém* — {% set z = {''1_04'': ''11–14 e 21–24'',
         ''1_06'': ''15–17 e 25–27'', ''1_03'': ''31–34 e 41–44'', ''1_05'': ''35–37
         e 45–47'', ''1_02'': ''51–54 e 61–64''} %}Daikin {{ trigger.id | replace(''_'',
-        ''-'') }} ligado há 20 min e nenhum PC das mesas {{ z[trigger.id] }} em execução.'
+        ''-'') }} ligado há 1 h e nenhum PC das mesas {{ z[trigger.id] }} em execução.'
       target:
       - SLACK_ID_PESSOA_1
       - SLACK_ID_PESSOA_2
